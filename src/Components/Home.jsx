@@ -9,9 +9,12 @@ import macOsDockGif from '../assets/gifs/MacOS Dock Effect GIF.gif';
 import proximityScaleGif from '../assets/gifs/Proximity scale grid GIF.gif';
 
 function HoverGifPreview({ src, alt, style }) {
+    const containerRef = useRef(null);
     const canvasRef = useRef(null);
     const [isHovered, setIsHovered] = useState(false);
     const [hoverKey, setHoverKey] = useState(0);
+    const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 880px)').matches);
+    const [isCentered, setIsCentered] = useState(false);
 
     useEffect(() => {
         const image = new Image();
@@ -39,21 +42,68 @@ function HoverGifPreview({ src, alt, style }) {
         };
     }, [src]);
 
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(max-width: 880px)');
+        const handleChange = (event) => {
+            setIsMobile(event.matches);
+            if (!event.matches) {
+                setIsCentered(false);
+            }
+        };
+
+        setIsMobile(mediaQuery.matches);
+        mediaQuery.addEventListener('change', handleChange);
+
+        return () => {
+            mediaQuery.removeEventListener('change', handleChange);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!isMobile || !containerRef.current) {
+            setIsCentered(false);
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsCentered(entry.isIntersecting);
+            },
+            {
+                threshold: 0,
+                rootMargin: '-45% 0px -45% 0px',
+            },
+        );
+
+        observer.observe(containerRef.current);
+
+        return () => {
+            observer.disconnect();
+        };
+    }, [isMobile]);
+
+    const showGif = isMobile ? isCentered : isHovered;
+
     return (
         <div
+            ref={containerRef}
             className="preview-media"
             onMouseEnter={() => {
+                if (isMobile) return;
                 setHoverKey((current) => current + 1);
                 setIsHovered(true);
             }}
-            onMouseLeave={() => setIsHovered(false)}
+            onMouseLeave={() => {
+                if (isMobile) return;
+                setIsHovered(false);
+            }}
             role="img"
             aria-label={alt}
         >
             <canvas ref={canvasRef} className="preview-still" style={style} />
-            {isHovered && (
+            {showGif && (
                 <img
-                    key={hoverKey}
+                    key={isMobile ? `${src}-mobile` : hoverKey}
                     src={src}
                     alt={alt}
                     className="preview-gif"
