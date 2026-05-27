@@ -1,20 +1,18 @@
+@import url("https://api.fontshare.com/v2/css?f[]=neue-montreal@300,400,500,700&display=swap");
+
 :root {
-    --grow: 1;
-    --slide: 0;
-    --flip-x: 0;
-    --flip-y: 0;
-    --spin-grow: 0;
-    --top-bar-height: 50px;
-    --side-bar-width: 200px;
+    --top-bar-height: 108px;
+    --side-bar-width: 248px;
+    --top-bar-inline-padding: 20px;
+    --ui-font: "Neue Montreal", "PP Neue Montreal", "NeueMontreal", "Helvetica Neue", Arial, sans-serif;
 }
 
 #root {
     width: 100dvw;
-    min-width: 250px;
     height: 100dvh;
     padding: 0;
     margin: 0;
-    background-color: #000;
+    background-color: #171717;
     position: fixed;
     top: 0;
     left: 0;
@@ -27,7 +25,7 @@
 
 #root * {
     color: white;
-    font-family: var(--mono);
+    font-family: var(--ui-font);
     box-sizing: border-box;
 }
 
@@ -36,75 +34,129 @@
     width: 100%;
     margin: 0;
     padding: 10px;
-    overflow: hidden;
 }
 
 #top-bar {
     grid-area: top;
     border-bottom: 1px solid white;
-    background-color: #000;
     display: grid;
-    grid-template-columns: calc(var(--top-bar-height) - 10px) calc(var(--side-bar-width) - 10px) 1fr;
-    grid-template-rows: 1fr;
-    height: 100%;
-    box-sizing: border-box;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+    column-gap: 32px;
+    padding: 8px var(--top-bar-inline-padding);
     z-index: 10;
 }
 
 #menu {
+    display: none;
     visibility: collapse;
-    height: calc(var(--top-bar-height) - 20px);
+    height: 38px;
     aspect-ratio: 1;
 }
 
 #logo {
-    height: calc(var(--top-bar-height) - 20px);
-    max-width: calc(var(--top-bar-width) - 20px);
+    height: 52px;
+    width: calc(var(--side-bar-width) - var(--top-bar-inline-padding));
+    max-width: none;
+    object-fit: contain;
+    object-position: left center;
     box-sizing: border-box;
+    justify-self: start;
 }
 
 .search-bar {
-    background-color: transparent;
-    border: none;
-    border-bottom: 3px solid white;
-    color: white;
+    height: 52px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    background-color: #111216;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 24px;
+    outline: none;
+}
+
+.search-bar::placeholder {
+    color: rgba(255, 255, 255, 0.9);
 }
 
 #search-bar-top {
-    field-sizing: content;
-    min-width: 10%;
-    max-width: 50%;
-    font-size: x-large;
+    justify-self: start;
+    width: min(720px, 82%);
     visibility: visible;
 }
 
-#search-bar-top:active {
-    border: none;
-}
-
 #search-bar-bottom {
-    field-sizing: content;
-    min-width: 10%;
-    max-width: 50%;
-    visibility: collapse;
+    display: none;
+    width: 100%;
+    height: 44px;
+    margin: 0 0 10px;
+    visibility: hidden;
 }
 
 #search-button {
-    width: 20%;
-    visibility: collapse;
+    display: none;
+    width: 100%;
+    height: 38px;
+    margin: 0 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    background-color: transparent;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    visibility: hidden;
 }
 
 #side-bar {
     grid-area: left;
     border-right: 1px solid white;
-    background-color: #000e;
     overflow: auto;
+    padding: 14px 12px 14px 18px;
 }
 
 #side-bar ul {
-    list-style: none;
     padding: 0;
     margin: 0;
+    list-style: none;
+    padding-left: 6px;
+}
+
+#side-bar p {
+    margin: 0;
+}
+
+#side-bar p:first-of-type {
+    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+#side-bar p:not(:first-of-type) {
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+#side-bar li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+#side-bar label {
+    cursor: pointer;
+    color: #ffffff;
+}
+
+#side-bar input[type="checkbox"] {
+    accent-color: #ffffff;
+    width: 16px;
+    height: 16px;
 }
 
 #search-filter-values {
@@ -121,27 +173,24 @@
 
     #top-bar {
         grid-template-columns: 1fr 3fr;
-        animation: shrink-top-bar forwards 5s;
-    }
-
-    @keyframes shrink-top-bar {
-        from {
-            grid-template-columns: calc(var(--top-bar-height) - 10px) calc(var(--side-bar-width) - 10px) 1fr;
-        }
-        to {
-            grid-template-columns: 1fr 3fr;
-        }
-        
+        column-gap: 10px;
+        padding: 8px 12px;
     }
 
     #logo {
-        left: 50%;
-        transform: translatex(-50%);
+        height: 42px;
+        width: auto;
         position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 8px;
     }
 
     #menu {
+        display: inline-block;
         visibility: visible;
+        border-radius: 6px;
+        cursor: pointer;
     }
 
     #menu.menu-expanded {
@@ -161,15 +210,14 @@
     }
 
     #search-bar-bottom {
+        display: block;
         visibility: visible;
-        min-width: 80%;
+        width: 100%;
     }
 
     #search-button {
+        display: block;
         visibility: visible;
-        background-color: transparent;
-        border: 1px solid white;
-        border-radius: 1vw;
     }
 
     #side-bar {
@@ -177,56 +225,45 @@
         position: fixed;
         width: 100vw;
         height: fit-content;
-        /* visibility: collapse; */
+        background-color: #171717;
         border-bottom: 1px solid white;
         border-right: none;
         overflow: hidden;
-        padding-top: 0; padding-bottom: 0; margin-top: 0; margin-bottom: 0;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        margin-top: 0;
+        margin-bottom: 0;
+        transform-origin: top center;
     }
 
-    /* extend the menu from the top */
-    @media screen {
-        #side-bar { transform: scale(0%); }
-        #side-bar.menu-expanded { animation: appear-slide .25s forwards ease-in-out; }
-        #side-bar.menu-collapsed { animation: disappear-slide .25s forwards ease-in-out; }
-        @keyframes appear-slide { from { transform: scale(0%); } to { transform: scale(100%); } }
-        @keyframes disappear-slide { from { transform: scale(100%); } to { transform: scale(0%); } }
+    #side-bar {
+        transform: scale(0);
     }
 
-    /* extend the menu from the top */
-    @media screen and (--slide) {
-        #side-bar { transform: translate(-100%); }
-        #side-bar.menu-expanded { animation: appear-slide .25s forwards ease-in-out; }
-        #side-bar.menu-collapsed { animation: disappear-slide .25s forwards ease-in-out; }
-        @keyframes appear-slide { from { transform: translatey(0%); } to { transform: translatey(100%); } }
-        @keyframes disappear-slide { from { transform: translatey(100%); } to { transform: translatey(0%); } }
+    #side-bar.menu-expanded {
+        animation: appear-slide 0.25s forwards ease-in-out;
     }
 
-    /* flip the second menu open */
-    @media screen and (flip-y) {
-        #side-bar { transform: rotatey(-90deg) }
-        #side-bar.menu-expanded { animation: appear-flip-y .25s forwards ease-in-out; }
-        #side-bar.menu-collapsed { animation: disappear-flip-y .25s forwards ease-in-out; }
-        @keyframes appear-flip-y { from { transform: rotatey(-90deg); } to { transform: rotate(0deg); } }
-        @keyframes disappear-flip-y { from { transform: rotatey(0deg); } to { transform: rotate(-90deg); } }
+    #side-bar.menu-collapsed {
+        animation: disappear-slide 0.25s forwards ease-in-out;
     }
 
-    /* flip the second menu open */
-    @media screen and (--flip-x) {
-        #side-bar { transform: rotatex(-90deg) }
-        #side-bar.menu-expanded { animation: appear-flip-x .25s forwards ease-in-out; }
-        #side-bar.menu-collapsed { animation: disappear-flip-x .25s forwards ease-in-out; }
-        @keyframes appear-flip-x { from { transform: rotatex(-90deg); } to { transform: rotateX(0deg); } }
-        @keyframes disappear-flip-x { from { transform: rotatex(0deg); } to { transform: rotateX(-90deg); } }
+    @keyframes appear-slide {
+        from {
+            transform: scale(0);
+        }
+        to {
+            transform: scale(1);
+        }
     }
-    
-    /* spin and grow the second menu open */
-    @media screen and (--spin-grow) {
-        #side-bar { transform: rotate(-90deg) scale(0%); }
-        #side-bar.menu-expanded { animation: appear-grow .25s forwards ease-in-out; }
-        #side-bar.menu-collapsed { animation: disappear-shrink .25s forwards ease-in-out; }
-        @keyframes appear-grow { from { transform: rotate(-90deg) scale(0%); } to { transform: rotate(0deg) scale(100%); } }
-        @keyframes disappear-shrink { from { transform: rotate(0deg) scale(100%); } to { transform: rotate(-90deg) scale(0%); } }
+
+    @keyframes disappear-slide {
+        from {
+            transform: scale(1);
+        }
+        to {
+            transform: scale(0);
+        }
     }
 
 }

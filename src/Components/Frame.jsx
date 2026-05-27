@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import logo from "../assets/Union.svg"
 import "./Frame.css";
 
 export function Frame() {
+    const navigate = useNavigate();
     const [Platforms, setPlatforms] = useState([]);
     const [Types, setTypes] = useState([]);
     const [Search, setSearch] = useState("");
@@ -116,9 +118,23 @@ export function Frame() {
 
     function remove(e) {
         e = e.target.innerText;
-        if (Platforms.includes(e)) { setPlatforms(Platforms.filter(platform => platform != e)); }
-        else if (Types.includes(e)) { setTypes(Types.filter(type => type != e)); }
-        else if (e === Search) setSearch("");
+        let nextPlatforms = Platforms;
+        let nextTypes = Types;
+
+        if (Platforms.includes(e)) {
+            nextPlatforms = Platforms.filter(platform => platform != e);
+            setPlatforms(nextPlatforms);
+        }
+        else if (Types.includes(e)) {
+            nextTypes = Types.filter(type => type != e);
+            setTypes(nextTypes);
+        }
+        else if (e === Search) {
+            setSearch("");
+        }
+
+        if (nextPlatforms.length === 0 && nextTypes.length === 0) navigate("/");
+        else navigate("/category");
     }
 
     function update(e) {
@@ -140,5 +156,8 @@ export function Frame() {
                 setTypes(types);
             }
         }
+
+        if (platforms.length === 0 && types.length === 0) navigate("/");
+        else navigate("/category");
     }
 }
