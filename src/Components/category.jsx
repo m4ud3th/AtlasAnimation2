@@ -46,7 +46,19 @@ export function Category() {
 
         <section className="grid">
           {cards.map((card) => (
-            <div className="card clickable" key={card.title}>
+            <div
+              className="card clickable"
+              key={card.title}
+              role="button"
+              tabIndex={0}
+              onClick={() => navigate("/details")}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  navigate("/details");
+                }
+              }}
+            >
               <video
                 src={card.video}
                 loop

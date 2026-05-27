@@ -1,5 +1,6 @@
 import './Home.css';
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import scrubbedBentoGif from '../assets/gifs/Scrubbed Bento Gallery GIF.gif';
 import scrollFlowerGif from '../assets/gifs/Scroll Flower GIF.gif';
 import horizontalScrollGif from '../assets/gifs/Horizontal Scroll Pics GIF.gif';
@@ -65,6 +66,7 @@ function HoverGifPreview({ src, alt, style }) {
 }
 
 function Home() {
+    const navigate = useNavigate();
     const sections = [
         {
             title: 'Scroll',
@@ -109,7 +111,19 @@ function Home() {
 
                     <div className="card-grid">
                         {section.cards.map((card) => (
-                            <article className="preview-card" key={card.title}>
+                            <article
+                                className="preview-card"
+                                key={card.title}
+                                role="button"
+                                tabIndex={0}
+                                onClick={() => navigate('/details')}
+                                onKeyDown={(event) => {
+                                    if (event.key === 'Enter' || event.key === ' ') {
+                                        event.preventDefault();
+                                        navigate('/details');
+                                    }
+                                }}
+                            >
                                 <HoverGifPreview
                                     src={card.gif}
                                     alt={card.title}
