@@ -39,7 +39,14 @@ export function Frame() {
         <>
             <div id="top-bar">
                 <button id="menu" className="menu-collapsed" onClick={MenuToggle}></button>
-                <img src={logo} id="logo" />
+                <button
+                    id="logo-button"
+                    type="button"
+                    aria-label="Go to home page"
+                    onClick={() => navigate("/")}
+                >
+                    <img src={logo} id="logo" alt="OWOW" />
+                </button>
                 <input type="text" class="search-bar" name="search-bar-top" id="search-bar-top" placeholder="Search..." onChange={(e) => setSearch(e.target.value)} />
             </div>
             <div id="side-bar">
