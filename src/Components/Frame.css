@@ -112,7 +112,7 @@
     grid-area: left;
     border-right: 1px solid white;
     overflow: auto;
-    padding: 14px 12px 14px 18px;
+    padding: 40px 12px 14px 18px;
 }
 
 #side-bar ul {
