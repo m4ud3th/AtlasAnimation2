@@ -1,63 +1,69 @@
-# OWOW Atlas Animation
+# AtlasAnimation2
 
-This project is a React application built with Vite. It provides a minimal setup for developing modern web applications with hot module replacement (HMR) and ESLint rules.
+AtlasAnimation2 is a React + Vite project for an Atlas-themed animation experience with multiple routed views and component-based sections.
 
-## Features
+## Tech Stack
 
-- React with Vite for fast development and builds
-- Hot Module Replacement (HMR) for a seamless development experience
-- ESLint configuration for code quality
+- React 19
+- Vite 8
+- React Router DOM 7
+- ESLint 10
+
+## Project Structure
+
+```text
+.
+|- public/
+|  |- fonts/
+|- src/
+|  |- assets/
+|  |  |- gifs/
+|  |  |- images/
+|  |- Components/
+|  |  |- Home.jsx
+|  |  |- Category.jsx
+|  |  |- Details.jsx
+|  |  |- Frame.jsx
+|  |  |- ScrollToTop.jsx
+|  |- main.jsx
+|  |- App.jsx
+|- index.html
+|- vite.config.js
+|- eslint.config.js
+```
 
 ## Getting Started
 
 ### Prerequisites
 
-Ensure you have the following installed:
-- [Node.js](https://nodejs.org/) (v16 or higher recommended)
-- npm (comes with Node.js)
+- Node.js 18+
+- npm
 
-### Installation
+### Install
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd OWOW-AtlasAnimation
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-### Running the Development Server
+### Run in Development
 
-Start the development server:
 ```bash
 npm run dev
 ```
 
-The application will be available at [http://localhost:5173/](http://localhost:5173/).
+Open the local URL shown in your terminal (typically http://localhost:5173).
 
-### Building for Production
+## Available Scripts
 
-To create a production build:
-```bash
-npm run build
-```
+- `npm run dev`: Start the Vite development server.
+- `npm run build`: Create a production build in the dist folder.
+- `npm run preview`: Serve the production build locally.
+- `npm run lint`: Run ESLint checks.
 
-The build output will be in the `dist` directory.
+## Build Output
 
-### Previewing the Production Build
+After running `npm run build`, generated files are written to the dist folder.
 
-To preview the production build locally:
-```bash
-npm run preview
-```
+## Repository
 
-## Learn More
-
-- [Vite Documentation](https://vitejs.dev/)
-- [React Documentation](https://react.dev/)
-- [ESLint Documentation](https://eslint.org/)
+GitHub: https://github.com/m4ud3th/AtlasAnimation2
