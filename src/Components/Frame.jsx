@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/Union.svg"
 import "./Frame.css";
@@ -106,7 +106,7 @@ export function Frame() {
         </>
     );
 
-    function MenuToggle(e) {
+    function MenuToggle() {
         let menu = document.querySelector("#side-bar");
         let toggle = document.querySelector("#menu");
         let cls = toggle.getAttribute("class");

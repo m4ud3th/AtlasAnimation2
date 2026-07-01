@@ -1,5 +1,4 @@
 import "./category.css";
-import React from "react";
 import { useNavigate } from "react-router-dom";
 
 import item1 from "../assets/images/item1.webm";

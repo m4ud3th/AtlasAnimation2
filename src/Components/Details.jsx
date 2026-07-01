@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Details.css";
-import { useEffect } from "react";
 
 const ANIMATION = {
     title: "Cursor Tracking Image",
